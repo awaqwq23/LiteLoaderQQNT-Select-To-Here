@@ -1,0 +1,196 @@
+/* QQ Select-To-Here Plugin - Harmonized with QQNT Native & Third-Party Themes (e.g. Telegram Theme) */
+
+:root {
+    --qqsth-accent: var(--tg-panel-tip-primary-bg-color, var(--brand_standard, #0099ff));
+    --qqsth-accent-fg: #ffffff;
+    --qqsth-surface: var(--tg-panel-tip-bg-color, var(--bg_bottom_standard, #ffffff));
+    --qqsth-surface-2: var(--fill_light_primary, #f4f6f9);
+    --qqsth-text: var(--text_primary, #1d2129);
+    --qqsth-subtext: var(--text_secondary, #6b778c);
+    --qqsth-border: var(--border_standard, rgba(0, 0, 0, 0.12));
+    --qqsth-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --qqsth-accent: var(--tg-panel-tip-primary-bg-color, var(--brand_standard, #4a90d9));
+        --qqsth-surface: var(--tg-panel-tip-bg-color, var(--bg_bottom_standard, #1b2838));
+        --qqsth-surface-2: var(--fill_light_primary, #223449);
+        --qqsth-text: var(--text_primary, #f2f6fb);
+        --qqsth-subtext: var(--text_secondary, #8aa4c2);
+        --qqsth-border: var(--border_standard, rgba(255, 255, 255, 0.12));
+        --qqsth-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
+    }
+}
+
+.qqsth-host {
+    position: relative !important;
+}
+
+/* Floating "选择到这里" Pill inside hovered selectable message */
+.qqsth-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 520;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--qqsth-border);
+    background: var(--qqsth-surface);
+    color: var(--qqsth-text);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    cursor: pointer;
+    box-shadow: var(--qqsth-shadow);
+    white-space: nowrap;
+    user-select: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+
+.qqsth-btn.pos-right {
+    right: 18px;
+}
+
+.qqsth-btn.pos-left {
+    left: 48px;
+}
+
+.qqsth-host:hover > .qqsth-btn,
+.qqsth-btn:hover,
+.qqsth-btn:focus-visible {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+.qqsth-btn:hover {
+    background: var(--qqsth-accent) !important;
+    border-color: var(--qqsth-accent) !important;
+    color: var(--qqsth-accent-fg) !important;
+    transform: translateY(-50%) scale(1.03);
+}
+
+.qqsth-btn:active {
+    transform: translateY(-50%) scale(0.98);
+}
+
+.qqsth-btn-icon {
+    font-size: 11px;
+    line-height: 1;
+    opacity: 0.9;
+}
+
+/* Subtle anchor badge on the starting message */
+.qqsth-anchor-tag {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 510;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--qqsth-accent);
+    color: var(--qqsth-accent-fg);
+    opacity: 0.85;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.qqsth-anchor-tag.pos-right {
+    right: 18px;
+}
+
+.qqsth-anchor-tag.pos-left {
+    left: 48px;
+}
+
+/* Non-intrusive bottom toast */
+.qqsth-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 108px;
+    transform: translateX(-50%);
+    z-index: 99999;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--qqsth-surface);
+    color: var(--qqsth-text);
+    border: 1px solid var(--qqsth-accent);
+    box-shadow: var(--qqsth-shadow);
+    font-size: 12.5px;
+    font-weight: 500;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.qqsth-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-4px);
+}
+
+/* Settings Page */
+.qqsth-settings {
+    padding: 10px 4px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    color: var(--qqsth-text);
+}
+
+.qqsth-card {
+    background: var(--qqsth-surface-2);
+    border: 1px solid var(--qqsth-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.qqsth-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.qqsth-desc {
+    font-size: 12.5px;
+    color: var(--qqsth-subtext);
+    line-height: 1.6;
+}
+
+.qqsth-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.qqsth-toggle-row + .qqsth-toggle-row {
+    border-top: 1px solid var(--qqsth-border);
+    padding-top: 10px;
+}
+
+.qqsth-kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--qqsth-border);
+    background: var(--qqsth-surface);
+    font-size: 11.5px;
+    font-family: Consolas, monospace;
+}

@@ -1,0 +1,34 @@
+{
+  "manifest_version": 4,
+  "type": "extension",
+  "name": "聊天记录选择到这里",
+  "slug": "qq_select_to_here",
+  "description": "为桌面端 QQNT 多选聊天记录添加类似手机 QQ 的「选择到这里」区间快选与 Shift+点击范围选择，原生适配官方浅深色与 Telegram 等第三方主题",
+  "version": "1.0.0",
+  "icon": "./icon.svg",
+  "authors": [
+    {
+      "name": "awaqwq233",
+      "link": "https://github.com/awaqwq23"
+    }
+  ],
+  "platform": [
+    "win32",
+    "linux",
+    "darwin"
+  ],
+  "dependencies": [],
+  "injects": {
+    "main": "./src/main/index.js",
+    "preload": "./src/preload/index.js",
+    "renderer": "./src/renderer/index.js"
+  },
+  "repository": {
+    "repo": "awaqwq23/LiteLoaderQQNT-Select-To-Here",
+    "branch": "main",
+    "release": {
+      "tag": "v1.0.0",
+      "file": "qq_select_to_here.zip"
+    }
+  }
+}
